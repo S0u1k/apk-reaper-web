@@ -233,13 +233,14 @@ test("AXML parser blocks prototype pollution keys", () => {
 });
 
 test("analyseApk detects manifest, combos, signals, secrets, payloads, and hashes", async () => {
+  const fakeGoogleApiKey = `AIza${"A".repeat(35)}`;
   const zipBuf = buildZip([
     { name: "AndroidManifest.xml", data: buildMinimalAxml(), deflate: true },
     {
       name: "classes.dex",
       data:
         "DexClassLoader Runtime;->exec https://api.telegram.org/bot123 http://198.51.100.7/c2 " +
-        "AIzaSyA12345678901234567890123456789012 ops@example.com <script>alert(1)</script>",
+        fakeGoogleApiKey + " ops@example.com <script>alert(1)</script>",
       deflate: true,
     },
     {
@@ -273,7 +274,7 @@ test("analyseApk detects manifest, combos, signals, secrets, payloads, and hashe
   assert.ok(report.findings.some((f) => f.title.includes("Android Debug certificate")));
   assert.ok(report.findings.some((f) => f.title.includes("Raw-IP URL present")));
   assert.equal(report.secrets.length, 1);
-  assert.equal(report.secrets[0].value, maskSecret("AIzaSyA12345678901234567890123456789012"));
+  assert.equal(report.secrets[0].value, maskSecret(fakeGoogleApiKey));
   assert.ok(report.score >= 75);
   assert.equal(report.verdict, "Likely malicious");
 
