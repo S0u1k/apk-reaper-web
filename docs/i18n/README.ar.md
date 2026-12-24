@@ -40,9 +40,9 @@
 
 <div align="center">
 
-[![انقر لمشاهدة الشرح بالفيديو باللغة العربية (مع التعليق الصوتي)](../../docs/videos/posters/tutorial-ar.jpg)](../../docs/videos/tutorial-ar.mp4)
+[![انقر لمشاهدة الشرح بالفيديو باللغة العربية (مع التعليق الصوتي)](../../docs/videos/previews/tutorial-ar.gif)](../../docs/videos/tutorial-ar.mp4)
 
-**[▶️ انقر لمشاهدة الشرح بالفيديو باللغة العربية (مع التعليق الصوتي)](../../docs/videos/tutorial-ar.mp4)** · **[⬇️ رابط MP4 المباشر](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-ar.mp4)**
+**[🔊 انقر لمشاهدة الشرح بالفيديو باللغة العربية (مع التعليق الصوتي)](../../docs/videos/tutorial-ar.mp4)** · **[⬇️ رابط MP4 المباشر](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-ar.mp4)**
 
 </div>
 

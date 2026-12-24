@@ -40,9 +40,9 @@ Première visite ? Regardez ce guide vidéo narré en Français : clés API grat
 
 <div align="center">
 
-[![Cliquez pour regarder le tutoriel vidéo en Français (avec voix)](../../docs/videos/posters/tutorial-fr.jpg)](../../docs/videos/tutorial-fr.mp4)
+[![Cliquez pour regarder le tutoriel vidéo en Français (avec voix)](../../docs/videos/previews/tutorial-fr.gif)](../../docs/videos/tutorial-fr.mp4)
 
-**[▶️ Cliquez pour regarder le tutoriel vidéo en Français (avec voix)](../../docs/videos/tutorial-fr.mp4)** · **[⬇️ Lien direct MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-fr.mp4)**
+**[🔊 Cliquez pour regarder le tutoriel vidéo en Français (avec voix)](../../docs/videos/tutorial-fr.mp4)** · **[⬇️ Lien direct MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-fr.mp4)**
 
 </div>
 

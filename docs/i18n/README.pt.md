@@ -40,9 +40,9 @@ Primeira vez aqui? Assista a este vídeo narrado em Português explicando como o
 
 <div align="center">
 
-[![Clique para assistir ao tutorial em vídeo em Português (com narração)](../../docs/videos/posters/tutorial-pt.jpg)](../../docs/videos/tutorial-pt.mp4)
+[![Clique para assistir ao tutorial em vídeo em Português (com narração)](../../docs/videos/previews/tutorial-pt.gif)](../../docs/videos/tutorial-pt.mp4)
 
-**[▶️ Clique para assistir ao tutorial em vídeo em Português (com narração)](../../docs/videos/tutorial-pt.mp4)** · **[⬇️ Link direto do MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-pt.mp4)**
+**[🔊 Clique para assistir ao tutorial em vídeo em Português (com narração)](../../docs/videos/tutorial-pt.mp4)** · **[⬇️ Link direto do MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-pt.mp4)**
 
 </div>
 

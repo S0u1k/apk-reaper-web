@@ -40,9 +40,9 @@ Neu hier? Dieses deutschsprachige Video zeigt kostenlose API-Keys, den Browser-T
 
 <div align="center">
 
-[![Klicken, um das deutsche Video-Tutorial anzusehen (mit Stimme)](../../docs/videos/posters/tutorial-de.jpg)](../../docs/videos/tutorial-de.mp4)
+[![Klicken, um das deutsche Video-Tutorial anzusehen (mit Stimme)](../../docs/videos/previews/tutorial-de.gif)](../../docs/videos/tutorial-de.mp4)
 
-**[▶️ Klicken, um das deutsche Video-Tutorial anzusehen (mit Stimme)](../../docs/videos/tutorial-de.mp4)** · **[⬇️ Direkter MP4-Link](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-de.mp4)**
+**[🔊 Klicken, um das deutsche Video-Tutorial anzusehen (mit Stimme)](../../docs/videos/tutorial-de.mp4)** · **[⬇️ Direkter MP4-Link](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-de.mp4)**
 
 </div>
 

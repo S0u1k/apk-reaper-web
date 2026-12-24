@@ -40,9 +40,9 @@ New here? Watch this short narrated walkthrough covering how to get free API key
 
 <div align="center">
 
-[![Click to watch the English video tutorial (with voiceover)](docs/videos/posters/tutorial-en.jpg)](docs/videos/tutorial-en.mp4)
+[![Click to watch the English video tutorial (with voiceover)](docs/videos/previews/tutorial-en.gif)](docs/videos/tutorial-en.mp4)
 
-**[▶️ Click to watch the English video tutorial (with voiceover)](docs/videos/tutorial-en.mp4)** · **[⬇️ Direct MP4 link](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-en.mp4)**
+**[🔊 Click to watch the English video tutorial (with voiceover)](docs/videos/tutorial-en.mp4)** · **[⬇️ Direct MP4 link](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-en.mp4)**
 
 </div>
 

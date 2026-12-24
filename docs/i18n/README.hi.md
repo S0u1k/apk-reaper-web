@@ -40,9 +40,9 @@
 
 <div align="center">
 
-[![हिन्दी वीडियो ट्यूटोरियल देखने के लिए क्लिक करें (आवाज़ सहित)](../../docs/videos/posters/tutorial-hi.jpg)](../../docs/videos/tutorial-hi.mp4)
+[![हिन्दी वीडियो ट्यूटोरियल देखने के लिए क्लिक करें (आवाज़ सहित)](../../docs/videos/previews/tutorial-hi.gif)](../../docs/videos/tutorial-hi.mp4)
 
-**[▶️ हिन्दी वीडियो ट्यूटोरियल देखने के लिए क्लिक करें (आवाज़ सहित)](../../docs/videos/tutorial-hi.mp4)** · **[⬇️ सीधा MP4 वीडियो लिंक](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-hi.mp4)**
+**[🔊 हिन्दी वीडियो ट्यूटोरियल देखने के लिए क्लिक करें (आवाज़ सहित)](../../docs/videos/tutorial-hi.mp4)** · **[⬇️ सीधा MP4 वीडियो लिंक](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-hi.mp4)**
 
 </div>
 

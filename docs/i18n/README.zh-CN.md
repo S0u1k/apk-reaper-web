@@ -40,9 +40,9 @@
 
 <div align="center">
 
-[![点击观看简体中文配音视频教程](../../docs/videos/posters/tutorial-zh-CN.jpg)](../../docs/videos/tutorial-zh-CN.mp4)
+[![点击观看简体中文配音视频教程](../../docs/videos/previews/tutorial-zh-CN.gif)](../../docs/videos/tutorial-zh-CN.mp4)
 
-**[▶️ 点击观看简体中文配音视频教程](../../docs/videos/tutorial-zh-CN.mp4)** · **[⬇️ MP4 直链播放](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-zh-CN.mp4)**
+**[🔊 点击观看简体中文配音视频教程](../../docs/videos/tutorial-zh-CN.mp4)** · **[⬇️ MP4 直链播放](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-zh-CN.mp4)**
 
 </div>
 

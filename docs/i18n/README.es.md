@@ -40,9 +40,9 @@
 
 <div align="center">
 
-[![Haz clic para ver el tutorial en Español (con voz)](../../docs/videos/posters/tutorial-es.jpg)](../../docs/videos/tutorial-es.mp4)
+[![Haz clic para ver el tutorial en Español (con voz)](../../docs/videos/previews/tutorial-es.gif)](../../docs/videos/tutorial-es.mp4)
 
-**[▶️ Haz clic para ver el tutorial en Español (con voz)](../../docs/videos/tutorial-es.mp4)** · **[⬇️ Enlace directo MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-es.mp4)**
+**[🔊 Haz clic para ver el tutorial en Español (con voz)](../../docs/videos/tutorial-es.mp4)** · **[⬇️ Enlace directo MP4](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-es.mp4)**
 
 </div>
 
