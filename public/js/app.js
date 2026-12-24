@@ -324,8 +324,8 @@ function clearFileSelection() {
   selectedFile = null;
   $("apk-file").value = "";
   $("drop-zone").classList.remove("has-file");
-  $("drop-title").textContent = "Drop an APK file to inspect";
-  $("drop-sub").textContent = "or click to browse from your device · stays 100% local";
+  $("drop-title").textContent = "Drop an APK file here or browse";
+  $("drop-sub").textContent = "Analyzed in memory · never leaves your device";
   $("btn-clear-file").hidden = true;
 }
 
@@ -435,7 +435,7 @@ function bindEvents() {
     setVaultStatus("All stored keys wiped from sessionStorage, localStorage, and memory.");
   });
 
-  $("btn-demo-report").addEventListener("click", () => {
+  const openSampleReport = () => {
     const sample = buildSampleReport();
     lastReport = sample;
     renderReportDom($("view-results"), sample, {
@@ -444,7 +444,12 @@ function bindEvents() {
       onReset: resetScanner,
     });
     showView("results");
-  });
+  };
+
+  for (const id of ["btn-demo-report", "btn-nav-demo", "btn-footer-demo"]) {
+    const el = $(id);
+    if (el) el.addEventListener("click", openSampleReport);
+  }
 
   $("btn-back-home").addEventListener("click", () => {
     $("scan-error-actions").hidden = true;

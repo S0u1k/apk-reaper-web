@@ -4,341 +4,424 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#06070a">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Zero-storage, browser-side Android APK static analyzer with BYOK encrypted key vault and hardened stateless API lookups.">
   <title>APK REAPER — Private Browser APK Forensics</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <div class="atmosphere" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="navbar">
+    <div class="container navbar-inner">
       <a class="brand" href="/" aria-label="APK REAPER home">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="20" height="20">
-            <path d="M16 3L27.5 9.6V22.4L16 29L4.5 22.4V9.6Z" fill="rgba(240,78,82,0.16)" stroke="#f05a5e" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M16 10.5L21 13.4V18.6L16 21.5L11 18.6V13.4Z" fill="#f5f6f8"/>
-            <circle cx="16" cy="16" r="2" fill="#090b10"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">APK REAPER</span>
-          <span class="brand-sub">LOCAL FORENSICS</span>
-        </span>
+        <svg class="brand-star" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+          <path d="M18 1L22.6 13.4L35 18L22.6 22.6L18 35L13.4 22.6L1 18L13.4 13.4Z" fill="#191A23"/>
+        </svg>
+        <span class="brand-wordmark">APK REAPER</span>
       </a>
 
-      <nav class="topbar-right" aria-label="Primary">
-        <span class="engine-chip">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Offline Engine Ready</span>
-        </span>
-        <a class="nav-link" href="https://github.com/S0u1k/apk-reaper-web/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
-        <a class="nav-link nav-link-gh" href="https://github.com/S0u1k/apk-reaper-web" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#scanner">Scanner</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="https://github.com/S0u1k/apk-reaper-web/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+        <button type="button" id="btn-nav-demo" class="btn-outline nav-cta">Sample Report</button>
       </nav>
     </div>
   </header>
 
-  <main class="shell">
+  <main class="container main-content">
     <section id="view-home">
-      <div class="hero">
+      <!-- Split Hero with Positivus Geometric Vector Illustration -->
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1>APK forensics,<br>built for privacy.</h1>
+          <h1 id="hero-title">Inspect APKs safely right inside your browser</h1>
           <p class="hero-lead">
-            Dissect Android permissions, DEX signals, hidden payloads, certificates, and leaked secrets right inside your browser — zero uploads, zero accounts, isolated keys.
+            Dissect Android permissions, DEX code signals, embedded payloads, certificates, and hard-coded secrets locally — zero file uploads, zero accounts, and isolated browser-only API keys.
           </p>
+          <div class="hero-actions">
+            <a href="#scanner" class="btn btn-dark btn-hero">Start scanning free</a>
+            <button type="button" id="btn-demo-report" class="btn btn-outline btn-hero">Preview sample report</button>
+          </div>
         </div>
 
-        <dl class="hero-stats" aria-label="Architecture guarantees">
-          <div class="stat-cell">
-            <dt>Execution</dt>
-            <dd>Client-Side</dd>
-          </div>
-          <div class="stat-cell">
-            <dt>Max Size</dt>
-            <dd>250 MB</dd>
-          </div>
-          <div class="stat-cell">
-            <dt>Server Data</dt>
-            <dd>0 Bytes</dd>
-          </div>
-          <div class="stat-cell">
-            <dt>Encryption</dt>
-            <dd>AES-GCM-256</dd>
-          </div>
-        </dl>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 430" width="520" height="430" fill="none">
+            <!-- Thin black elliptical orbit rings -->
+            <ellipse cx="262" cy="218" rx="224" ry="86" transform="rotate(-18 262 218)" stroke="#191A23" stroke-width="1.5"/>
+            <ellipse cx="262" cy="218" rx="196" ry="70" transform="rotate(14 262 218)" stroke="#191A23" stroke-width="1.5"/>
+            <ellipse cx="262" cy="218" rx="164" ry="54" transform="rotate(-4 262 218)" stroke="#191A23" stroke-width="1.2" stroke-dasharray="6 8"/>
+
+            <!-- Floating decorative circles & stars -->
+            <circle cx="96" cy="112" r="22" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+            <circle cx="430" cy="128" r="14" fill="#191A23"/>
+            <circle cx="418" cy="316" r="20" fill="#FFFFFF" stroke="#191A23" stroke-width="2"/>
+            <circle cx="104" cy="322" r="11" fill="#191A23"/>
+            <path d="M168 62L173 75L186 80L173 85L168 98L163 85L150 80L163 75Z" fill="#191A23"/>
+            <path d="M368 344L373 356L385 361L373 366L368 378L363 366L351 361L363 356Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+            <path d="M84 214L88 223L97 227L88 231L84 240L80 231L71 227L80 223Z" fill="#191A23"/>
+
+            <!-- Hard offset shadow behind main APK Shield -->
+            <path d="M266 96L366 136V228C366 292 318 338 266 358C214 338 166 292 166 228V136L266 96Z" fill="#191A23"/>
+            <!-- MainAPK Shield -->
+            <path d="M258 88L358 128V220C358 284 310 330 258 350C206 330 158 284 158 220V128L258 88Z" fill="#FFFFFF" stroke="#191A23" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Inner lime accent shield -->
+            <path d="M258 112L334 142V214C334 265 298 302 258 318C218 302 182 265 182 214V142L258 112Z" fill="#B9FF66" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Bold geometric Android/package checkmark inside -->
+            <path d="M258 158L298 180V226L258 248L218 226V180L258 158Z" fill="#191A23"/>
+            <path d="M242 203L253 214L276 190" stroke="#B9FF66" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Orbiting badge pills -->
+            <rect x="330" y="76" width="112" height="36" rx="18" fill="#191A23"/>
+            <text x="386" y="99" text-anchor="middle" fill="#B9FF66" font-family="ui-monospace,monospace" font-size="13" font-weight="700">0 B UPLOAD</text>
+
+            <rect x="76" y="266" width="108" height="36" rx="18" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+            <text x="130" y="289" text-anchor="middle" fill="#191A23" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700">AES-GCM</text>
+
+            <rect x="348" y="232" width="108" height="34" rx="17" fill="#FFFFFF" stroke="#191A23" stroke-width="2"/>
+            <text x="402" y="254" text-anchor="middle" fill="#191A23" font-family="ui-monospace,monospace" font-size="12" font-weight="700">SHA-256</text>
+
+            <!-- Small check badge icon -->
+            <circle cx="152" cy="148" r="18" fill="#191A23"/>
+            <path d="M144 148L150 154L161 142" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Monochrome Tech / Architecture Strip (Positivus logo strip cadence) -->
+      <div class="trust-marquee" aria-label="Core architecture features">
+        <span>SHA-256 / MD5</span>
+        <span>Binary AXML</span>
+        <span>DEX Heuristics</span>
+        <span>Zero Storage</span>
+        <span>Strict CSP</span>
+        <span>AES-GCM-256</span>
+        <span>BYOK Proxies</span>
       </div>
 
-      <div class="workbench">
-        <div class="workbench-main">
-          <label id="drop-zone" class="glass drop-zone" for="apk-file" tabindex="0">
-            <span class="drop-visual" aria-hidden="true">
-              <svg class="drop-rings" viewBox="0 0 180 180" width="180" height="180" fill="none">
-                <circle cx="90" cy="90" r="84" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="3 6"/>
-                <circle cx="90" cy="90" r="62" stroke="currentColor" stroke-opacity="0.09"/>
-                <circle cx="90" cy="90" r="42" stroke="currentColor" stroke-opacity="0.14"/>
-              </svg>
-              <span class="drop-tile">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Interactive Scanner Workbench -->
+      <section id="scanner" class="section">
+        <div class="section-head">
+          <h2><span class="highlight-lime">APK Scanner</span></h2>
+          <p>Drop an Android package up to 250 MB. Everything parses inside your browser CPU, with optional bring-your-own-key lookups.</p>
+        </div>
+
+        <div class="workbench">
+          <!-- Left: Light Neo-Brutalist Drop Zone Card -->
+          <div class="card card-light workbench-card">
+            <div class="card-badge-row">
+              <span class="mini-tag tag-lime">100% Client-Side</span>
+              <span class="mini-tag tag-outline">Max 250 MB</span>
+            </div>
+
+            <label id="drop-zone" class="drop-zone" for="apk-file" tabindex="0">
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 16V4"/>
-                  <path d="m7.5 8.5 4.5-4.5 4.5 4.5"/>
+                  <path d="m7 9 5-5 5 5"/>
                   <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
               </span>
-            </span>
+              <span id="drop-title" class="drop-title">Drop an APK file here or browse</span>
+              <span id="drop-sub" class="drop-sub">Analyzed in memory · never leaves your device</span>
+              <span class="cap-row" aria-hidden="true">
+                <span>AXML</span>
+                <span>DEX</span>
+                <span>META-INF</span>
+                <span>ELF</span>
+                <span>Secrets</span>
+              </span>
+              <button type="button" id="btn-clear-file" class="btn-clear" hidden>Remove file</button>
+              <input id="apk-file" type="file" accept=".apk,application/vnd.android.package-archive" hidden>
+            </label>
 
-            <span id="drop-title" class="drop-title">Drop an APK file to inspect</span>
-            <span id="drop-sub" class="drop-sub">or click to browse from your device · stays 100% local</span>
+            <div id="home-error" class="error-banner" role="alert" hidden></div>
 
-            <span class="cap-strip" aria-hidden="true">
-              <span class="cap-tag">AXML</span>
-              <span class="cap-tag">DEX</span>
-              <span class="cap-tag">META-INF</span>
-              <span class="cap-tag">ELF</span>
-              <span class="cap-tag">SHA-256</span>
-            </span>
+            <div class="scan-cta-row">
+              <button type="button" id="btn-scan" class="btn btn-dark btn-lg">
+                <span>Initiate Scan</span>
+                <span class="arrow-dot" aria-hidden="true">&#8599;</span>
+              </button>
+              <p class="scan-note">Offline by default · online checks are opt-in.</p>
+            </div>
 
-            <button type="button" id="btn-clear-file" class="clear-file-btn" hidden>Remove file</button>
-            <input id="apk-file" type="file" accept=".apk,application/vnd.android.package-archive" hidden>
-          </label>
-
-          <div id="home-error" class="error-banner" role="alert" hidden></div>
-
-          <div class="action-row">
-            <button type="button" id="btn-scan" class="btn btn-primary btn-scan">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Initiate Scan</span>
-            </button>
-            <button type="button" id="btn-demo-report" class="btn btn-ghost">
-              <span>Preview Sample Report</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"/>
-                <path d="m12 5 7 7-7 7"/>
-              </svg>
-            </button>
-            <p class="action-note">
-              Offline by default · online checks are opt-in.
-            </p>
+            <details class="adv-drawer">
+              <summary>
+                <span>Advanced Options</span>
+                <span class="adv-hint">Model · Language · Privacy</span>
+              </summary>
+              <div class="adv-body adv-grid">
+                <div>
+                  <label for="opt-model" class="field-label">AI Model Override</label>
+                  <input id="opt-model" type="text" placeholder="gemini-flash-latest" autocomplete="off" spellcheck="false">
+                </div>
+                <div>
+                  <label for="opt-lang" class="field-label">AI Report Language</label>
+                  <select id="opt-lang">
+                    <option value="Hinglish">Hinglish</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Bengali">Bengali</option>
+                  </select>
+                </div>
+                <div class="adv-full">
+                  <label class="switch-row" for="opt-mask-suffix">
+                    <span>Include masked key suffix (<code>****abcd</code>) in reports</span>
+                    <span class="switch">
+                      <input type="checkbox" id="opt-mask-suffix" checked>
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </details>
           </div>
 
-          <details class="glass drawer">
-            <summary class="drawer-summary">
-              <span class="drawer-label">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="4" x2="20" y1="6" y2="6"/>
-                  <line x1="4" x2="20" y1="12" y2="12"/>
-                  <line x1="4" x2="20" y1="18" y2="18"/>
-                  <circle cx="9" cy="6" r="2" fill="#10131a"/>
-                  <circle cx="15" cy="12" r="2" fill="#10131a"/>
-                  <circle cx="10" cy="18" r="2" fill="#10131a"/>
-                </svg>
-                <span>Advanced Options</span>
+          <!-- Right: Dark Neo-Brutalist API Key Vault Card -->
+          <aside class="card card-dark vault-card" aria-labelledby="keys-heading">
+            <div class="vault-head">
+              <div>
+                <h3 id="keys-heading"><span class="highlight-lime">API Key Vault</span></h3>
+                <p class="vault-sub">Keys stay isolated inside your own browser — never shared or logged.</p>
+              </div>
+              <button type="button" id="btn-wipe-keys" class="btn-wipe">Wipe Keys</button>
+            </div>
+
+            <div class="segmented" role="radiogroup" aria-label="Key storage mode">
+              <label class="seg-option is-active">
+                <input type="radio" name="storage-mode" value="session" checked>
+                <span>Session Only</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="storage-mode" value="vault">
+                <span>Encrypted Vault</span>
+              </label>
+            </div>
+
+            <div id="vault-controls" class="vault-controls" hidden>
+              <input id="vault-pass" type="password" placeholder="Passphrase (min 8 chars)" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <div class="vault-btn-row">
+                <button type="button" id="btn-lock-vault" class="btn btn-lime btn-sm">Encrypt &amp; Save</button>
+                <button type="button" id="btn-unlock-vault" class="btn btn-dark-outline btn-sm">Unlock Vault</button>
+              </div>
+            </div>
+
+            <p id="vault-status" class="vault-status" role="status" aria-live="polite"></p>
+
+            <div class="key-list">
+              <div class="key-row" data-key-row="vt">
+                <div class="key-row-head">
+                  <label class="key-title-wrap" for="opt-vt">
+                    <strong>VirusTotal</strong>
+                    <small>Sends SHA-256 hash only</small>
+                  </label>
+                  <div class="key-right">
+                    <a class="key-link" href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
+                    <label class="switch switch-dark" aria-label="Enable VirusTotal lookup">
+                      <input type="checkbox" id="opt-vt">
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="secret-field">
+                  <input type="password" id="key-vt" placeholder="Enter VirusTotal API key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                  <button type="button" class="toggle-vis" data-target="key-vt" aria-label="Show or hide VirusTotal API key">Show</button>
+                </div>
+              </div>
+
+              <div class="key-row" data-key-row="mb">
+                <div class="key-row-head">
+                  <label class="key-title-wrap" for="opt-mb">
+                    <strong>MalwareBazaar</strong>
+                    <small>Sends SHA-256 hash only</small>
+                  </label>
+                  <div class="key-right">
+                    <a class="key-link" href="https://auth.abuse.ch/" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
+                    <label class="switch switch-dark" aria-label="Enable MalwareBazaar lookup">
+                      <input type="checkbox" id="opt-mb">
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="secret-field">
+                  <input type="password" id="key-mb" placeholder="Enter MalwareBazaar Auth-Key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                  <button type="button" class="toggle-vis" data-target="key-mb" aria-label="Show or hide MalwareBazaar Auth-Key">Show</button>
+                </div>
+              </div>
+
+              <div class="key-row" data-key-row="ai">
+                <div class="key-row-head">
+                  <label class="key-title-wrap" for="opt-ai">
+                    <strong>Gemini AI</strong>
+                    <small>Sends sanitized summary only</small>
+                  </label>
+                  <div class="key-right">
+                    <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
+                    <label class="switch switch-dark" aria-label="Enable Gemini AI analysis">
+                      <input type="checkbox" id="opt-ai">
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="secret-field">
+                  <input type="password" id="key-ai" placeholder="Enter Gemini API key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                  <button type="button" class="toggle-vis" data-target="key-ai" aria-label="Show or hide Gemini API key">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vault-foot">Zero database · Zero cookies · Strict CSP isolation</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Capabilities Grid (Signature Positivus 2x3 Alternating Cards) -->
+      <section id="capabilities" class="section">
+        <div class="section-head">
+          <h2><span class="highlight-lime">Capabilities</span></h2>
+          <p>Static heuristics and privacy engineering combined to inspect untrusted Android apps without exposing your files or API keys.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="card card-light cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-lime">Binary Manifest</span><br><span class="hl-lime">Inspection</span></h3>
+              <p class="cap-link"><span class="circle-arrow arrow-dark" aria-hidden="true">&#8599;</span><span>AXML &amp; permissions</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <rect x="14" y="10" width="66" height="72" rx="10" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+              <path d="M28 28H64M28 42H58M28 56H50" stroke="#191A23" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="76" cy="58" r="20" fill="#B9FF66" stroke="#191A23" stroke-width="2.5"/>
+              <path d="M68 58L74 64L85 52" stroke="#191A23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </article>
+
+          <article class="card card-lime cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-white">DEX Code &amp;</span><br><span class="hl-white">Combo Signals</span></h3>
+              <p class="cap-link"><span class="circle-arrow arrow-dark" aria-hidden="true">&#8599;</span><span>Trojan &amp; spyware patterns</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <rect x="12" y="18" width="84" height="56" rx="12" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+              <path d="M32 38L24 46L32 54M76 38L84 46L76 54M58 34L50 58" stroke="#191A23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="88" cy="22" r="9" fill="#191A23"/>
+            </svg>
+          </article>
+
+          <article class="card card-dark cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-white">Hard-Coded</span><br><span class="hl-white">Secret Masking</span></h3>
+              <p class="cap-link link-light"><span class="circle-arrow arrow-light" aria-hidden="true">&#8599;</span><span>Tokens &amp; private keys</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <rect x="18" y="38" width="72" height="40" rx="10" fill="#B9FF66" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M36 38V28C36 18 44 12 54 12C64 12 72 18 72 28V38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="54" cy="58" r="6" fill="#191A23"/>
+            </svg>
+          </article>
+
+          <article class="card card-light cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-lime">Embedded</span><br><span class="hl-lime">Payload Radar</span></h3>
+              <p class="cap-link"><span class="circle-arrow arrow-dark" aria-hidden="true">&#8599;</span><span>Hidden DEX, ZIP &amp; ELF</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <circle cx="54" cy="45" r="34" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+              <circle cx="54" cy="45" r="22" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+              <circle cx="54" cy="45" r="9" fill="#191A23"/>
+              <path d="M54 45L78 21" stroke="#191A23" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </article>
+
+          <article class="card card-lime cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-white">Browser-Only</span><br><span class="hl-white">BYOK Vault</span></h3>
+              <p class="cap-link"><span class="circle-arrow arrow-dark" aria-hidden="true">&#8599;</span><span>PBKDF2 + AES-GCM-256</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <circle cx="38" cy="46" r="22" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"/>
+              <circle cx="38" cy="46" r="7" fill="#191A23"/>
+              <path d="M60 46H96M82 46V60M92 46V56" stroke="#191A23" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </article>
+
+          <article class="card card-dark cap-card">
+            <div class="cap-card-copy">
+              <h3><span class="hl-lime">Hardened</span><br><span class="hl-lime">Report Exports</span></h3>
+              <p class="cap-link link-light"><span class="circle-arrow arrow-light" aria-hidden="true">&#8599;</span><span>CSP-safe HTML, JSON, TXT</span></p>
+            </div>
+            <svg class="cap-art" viewBox="0 0 110 90" aria-hidden="true">
+              <rect x="18" y="14" width="74" height="62" rx="12" fill="#292A32" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="30" y="44" width="12" height="22" rx="3" fill="#B9FF66"/>
+              <rect x="49" y="32" width="12" height="34" rx="3" fill="#FFFFFF"/>
+              <rect x="68" y="24" width="12" height="42" rx="3" fill="#B9FF66"/>
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <!-- Working Process Accordion (Signature Positivus +/- Accordions) -->
+      <section id="process" class="section">
+        <div class="section-head">
+          <h2><span class="highlight-lime">How It Works</span></h2>
+          <p>Three transparent steps keep your APK files private and your API keys strictly isolated from every other user.</p>
+        </div>
+
+        <div class="accordion-stack">
+          <details class="accordion-item" open>
+            <summary>
+              <span class="acc-left">
+                <span class="acc-num">01</span>
+                <span class="acc-title">Hash &amp; Unpack Locally</span>
               </span>
-              <span class="drawer-meta">Model · Language · Privacy</span>
+              <span class="acc-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="drawer-body adv-grid">
-              <div>
-                <label for="opt-model" class="field-label">AI Model Override <span class="hint">(default: gemini-flash-latest)</span></label>
-                <input id="opt-model" type="text" placeholder="gemini-flash-latest" autocomplete="off" spellcheck="false">
-              </div>
-              <div>
-                <label for="opt-lang" class="field-label">AI Report Language</label>
-                <select id="opt-lang">
-                  <option value="Hinglish">Hinglish</option>
-                  <option value="English">English</option>
-                  <option value="Hindi">Hindi</option>
-                  <option value="Bengali">Bengali</option>
-                </select>
-              </div>
-              <div class="adv-full">
-                <label class="switch-row" for="opt-mask-suffix">
-                  <span class="switch-copy">Include masked key suffix (<code>****abcd</code>) in exported reports</span>
-                  <span class="switch">
-                    <input type="checkbox" id="opt-mask-suffix" checked>
-                    <span class="switch-track" aria-hidden="true"></span>
-                  </span>
-                </label>
-              </div>
+            <div class="acc-body">
+              <p>The engine computes SHA-256, SHA-1, and MD5 digests right inside your browser using Web Crypto and streaming chunks. ZIP entries are opened directly from file slices with strict byte-cap decompression limits to block ZIP bombs.</p>
             </div>
           </details>
-        </div>
 
-        <aside class="glass vault-panel" aria-labelledby="keys-heading">
-          <div class="vault-head">
-            <div class="vault-heading-wrap">
-              <span class="vault-badge-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2.5"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
+          <details class="accordion-item">
+            <summary>
+              <span class="acc-left">
+                <span class="acc-num">02</span>
+                <span class="acc-title">Static Heuristic Audit</span>
               </span>
-              <div>
-                <h2 id="keys-heading">API Key Vault</h2>
-                <p class="vault-sub">Isolated inside your browser</p>
-              </div>
+              <span class="acc-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="acc-body">
+              <p>Binary AndroidManifest.xml files are parsed with prototype-pollution guards while DEX and asset entries are scanned for high-impact permissions, banking-trojan combos, dynamic loaders, debug certificates, masked secrets, and embedded DEX/ZIP/ELF payloads.</p>
             </div>
-            <button type="button" id="btn-wipe-keys" class="btn btn-quiet btn-xs">Wipe Keys</button>
-          </div>
+          </details>
 
-          <div class="segmented" role="radiogroup" aria-label="Key storage mode">
-            <label class="seg-option is-active">
-              <input type="radio" name="storage-mode" value="session" checked>
-              <span>Session Only</span>
-            </label>
-            <label class="seg-option">
-              <input type="radio" name="storage-mode" value="vault">
-              <span>Encrypted Vault</span>
-            </label>
-          </div>
-
-          <div id="vault-controls" class="vault-controls" hidden>
-            <input id="vault-pass" type="password" placeholder="Passphrase (min 8 characters)" autocomplete="off" spellcheck="false" autocapitalize="off">
-            <div class="vault-btn-row">
-              <button type="button" id="btn-lock-vault" class="btn btn-secondary btn-sm">Encrypt &amp; Save</button>
-              <button type="button" id="btn-unlock-vault" class="btn btn-secondary btn-sm">Unlock Vault</button>
+          <details class="accordion-item">
+            <summary>
+              <span class="acc-left">
+                <span class="acc-num">03</span>
+                <span class="acc-title">Optional Stateless BYOK Lookups</span>
+              </span>
+              <span class="acc-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="acc-body">
+              <p>Only when you toggle a service on, your own key is sent over HTTPS through a hardened stateless proxy to VirusTotal, MalwareBazaar, or Gemini AI. Nothing is logged, cached, or stored on the server — and keys stay strictly in your own browser.</p>
             </div>
-          </div>
-
-          <p id="vault-status" class="vault-status" role="status" aria-live="polite"></p>
-
-          <div class="key-list">
-            <div class="key-row" data-key-row="vt">
-              <div class="key-row-head">
-                <label class="key-toggle" for="opt-vt">
-                  <span class="provider-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                      <path d="m9.5 11.5 2 2.5 3.5-5"/>
-                    </svg>
-                  </span>
-                  <span class="key-title">
-                    <strong>VirusTotal</strong>
-                    <small>SHA-256 hash only</small>
-                  </span>
-                </label>
-                <div class="key-controls-right">
-                  <a class="key-link" href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
-                  <label class="switch" aria-label="Enable VirusTotal lookup">
-                    <input type="checkbox" id="opt-vt">
-                    <span class="switch-track" aria-hidden="true"></span>
-                  </label>
-                </div>
-              </div>
-              <div class="secret-field">
-                <input type="password" id="key-vt" placeholder="Enter VirusTotal API key" autocomplete="off" spellcheck="false" autocapitalize="off">
-                <button type="button" class="toggle-vis" data-target="key-vt" aria-label="Show or hide VirusTotal API key">Show</button>
-              </div>
-            </div>
-
-            <div class="key-row" data-key-row="mb">
-              <div class="key-row-head">
-                <label class="key-toggle" for="opt-mb">
-                  <span class="provider-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/>
-                      <circle cx="12" cy="12" r="3"/>
-                    </svg>
-                  </span>
-                  <span class="key-title">
-                    <strong>MalwareBazaar</strong>
-                    <small>SHA-256 hash only</small>
-                  </span>
-                </label>
-                <div class="key-controls-right">
-                  <a class="key-link" href="https://auth.abuse.ch/" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
-                  <label class="switch" aria-label="Enable MalwareBazaar lookup">
-                    <input type="checkbox" id="opt-mb">
-                    <span class="switch-track" aria-hidden="true"></span>
-                  </label>
-                </div>
-              </div>
-              <div class="secret-field">
-                <input type="password" id="key-mb" placeholder="Enter MalwareBazaar Auth-Key" autocomplete="off" spellcheck="false" autocapitalize="off">
-                <button type="button" class="toggle-vis" data-target="key-mb" aria-label="Show or hide MalwareBazaar Auth-Key">Show</button>
-              </div>
-            </div>
-
-            <div class="key-row" data-key-row="ai">
-              <div class="key-row-head">
-                <label class="key-toggle" for="opt-ai">
-                  <span class="provider-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"/>
-                    </svg>
-                  </span>
-                  <span class="key-title">
-                    <strong>Gemini AI</strong>
-                    <small>Sanitized summary only</small>
-                  </span>
-                </label>
-                <div class="key-controls-right">
-                  <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get key &#8599;</a>
-                  <label class="switch" aria-label="Enable Gemini AI analysis">
-                    <input type="checkbox" id="opt-ai">
-                    <span class="switch-track" aria-hidden="true"></span>
-                  </label>
-                </div>
-              </div>
-              <div class="secret-field">
-                <input type="password" id="key-ai" placeholder="Enter Gemini API key" autocomplete="off" spellcheck="false" autocapitalize="off">
-                <button type="button" class="toggle-vis" data-target="key-ai" aria-label="Show or hide Gemini API key">Show</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="vault-foot">
-            <span class="dot-mini" aria-hidden="true"></span>
-            <span>Zero database · Zero cookies · Strict CSP enforced</span>
-          </div>
-        </aside>
-      </div>
-
-      <section class="pipeline" aria-label="How local analysis works">
-        <div class="pipeline-step">
-          <span class="step-num">01</span>
-          <div>
-            <h3>Hash &amp; Unpack Locally</h3>
-            <p>Computes SHA-256, SHA-1, and MD5 directly in memory while guarding against ZIP bombs.</p>
-          </div>
-        </div>
-        <div class="pipeline-step">
-          <span class="step-num">02</span>
-          <div>
-            <h3>Static Heuristic Audit</h3>
-            <p>Decodes binary manifests, scores risky permission combos, detects hidden payloads, and masks secrets.</p>
-          </div>
-        </div>
-        <div class="pipeline-step">
-          <span class="step-num">03</span>
-          <div>
-            <h3>Optional Stateless BYOK</h3>
-            <p>Only sends hashes or redacted summaries when toggled on — keys are never logged or stored server-side.</p>
-          </div>
+          </details>
         </div>
       </section>
     </section>
 
-    <section id="view-scan" class="glass scan-panel" hidden>
+    <!-- Scanning View -->
+    <section id="view-scan" class="card card-light scan-panel" hidden>
       <div class="scan-head">
         <span class="scan-orbit" aria-hidden="true">
           <svg viewBox="0 0 44 44" width="44" height="44" fill="none">
-            <circle cx="22" cy="22" r="18" stroke="rgba(255,255,255,0.08)" stroke-width="2.5"/>
-            <circle class="orbit-arc" cx="22" cy="22" r="18" stroke="#f05a5e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="34 80"/>
+            <circle cx="22" cy="22" r="18" stroke="rgba(25,26,35,0.16)" stroke-width="3.5"/>
+            <circle class="orbit-arc" cx="22" cy="22" r="18" stroke="#191A23" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="34 80"/>
           </svg>
         </span>
         <div>
-          <h2>Analyzing APK locally</h2>
-          <p class="vault-sub">Parsing archive contents in-memory inside this browser tab.</p>
+          <h2><span class="highlight-lime">Analyzing APK locally</span></h2>
+          <p class="scan-sub">Parsing archive contents in-memory inside this browser tab.</p>
         </div>
       </div>
       <div class="scan-progress" role="progressbar" aria-label="Scan progress">
@@ -346,17 +429,49 @@
       </div>
       <pre id="scan-log" class="console-log" aria-live="polite"></pre>
       <div id="scan-error-actions" class="scan-actions" hidden>
-        <button type="button" id="btn-back-home" class="btn btn-secondary">Back to Scanner</button>
+        <button type="button" id="btn-back-home" class="btn btn-dark">Back to Scanner</button>
       </div>
     </section>
 
+    <!-- Results View -->
     <section id="view-results" hidden></section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <p>Defensive static analysis only — not an antivirus. API keys remain strictly on your device.</p>
-      <p class="footer-meta">Strict CSP · PBKDF2 + AES-GCM-256 Vault · Zero Tracking</p>
+  <!-- Signature Positivus Dark Rounded Footer -->
+  <footer class="footer-wrap">
+    <div class="footer-card">
+      <div class="footer-top">
+        <a class="brand brand-light" href="/" aria-label="APK REAPER home">
+          <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true">
+            <path d="M18 1L22.6 13.4L35 18L22.6 22.6L18 35L13.4 22.6L1 18L13.4 13.4Z" fill="#B9FF66"/>
+          </svg>
+          <span class="brand-wordmark">APK REAPER</span>
+        </a>
+        <div class="footer-links">
+          <a href="#scanner">Scanner</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#process">Process</a>
+          <a href="https://github.com/S0u1k/apk-reaper-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-mid">
+        <div class="footer-info">
+          <span class="highlight-lime footer-badge">Privacy Model</span>
+          <p>Zero file uploads · Zero server storage · Zero tracking</p>
+          <p>Keys stay inside your tab (sessionStorage) or AES-GCM-256 vault.</p>
+        </div>
+
+        <div class="footer-cta-box">
+          <p>Want to see the report screen first?</p>
+          <button type="button" id="btn-footer-demo" class="btn btn-lime">Preview Sample Report</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Heuristic static analysis only — not an antivirus.</span>
+        <span>Strict CSP · BYOK · Zero Runtime Dependencies</span>
+      </div>
     </div>
   </footer>
 

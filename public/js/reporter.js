@@ -656,15 +656,15 @@ export function buildHtmlReport(R) {
   ];
 
   const css =
-    "body{margin:0;padding:28px 20px;background:#06070a;color:#f5f6f8;font:14px/1.55 system-ui,sans-serif}" +
-    "main{max-width:980px;margin:auto}h1{letter-spacing:.06em;font-size:20px;margin:0 0 18px}h2{margin:6px 0 10px}" +
-    ".box{background:#0f121a;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;margin:12px 0;overflow-x:auto}" +
+    "body{margin:0;padding:28px 20px;background:#fff;color:#000;font:15px/1.5 system-ui,sans-serif}" +
+    "main{max-width:980px;margin:auto}h1{display:inline-block;background:#b9ff66;padding:3px 12px;border-radius:7px;font-size:24px;margin:0 0 18px}h2{margin:6px 0 10px}" +
+    ".box{background:#f3f3f3;border:1px solid #191a23;box-shadow:0 4px 0 #191a23;border-radius:24px;padding:18px 22px;margin:14px 0;overflow-x:auto}" +
     ".score{font-family:ui-monospace,monospace;font-size:48px;font-weight:700;letter-spacing:-.04em}" +
-    ".score.low{color:#2dd4a0}.score.mod{color:#f5b546}.score.sus{color:#f08245}.score.crit{color:#f05a5e}" +
-    "meter{width:100%;height:12px}.muted{color:#788296;font-size:13px}" +
-    "table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}" +
-    "th{color:#788296;font-family:ui-monospace,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}" +
-    "pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}";
+    ".score.low{color:#17804f}.score.mod{color:#9a6000}.score.sus{color:#c2410c}.score.crit{color:#b91c1c}" +
+    "meter{width:100%;height:14px}.muted{color:#43444e;font-size:13.5px}" +
+    "table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(25,26,35,.15);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}" +
+    "th{color:#656774;font-family:ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}" +
+    "pre{background:#191a23;color:#f3f3f3;padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}";
 
   return (
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +

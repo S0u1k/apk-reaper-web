@@ -122,10 +122,12 @@ apk-reaper-web/
 │   └── ai.js                # Stateless Gemini AI analysis proxy
 ├── docs/
 │   └── screenshots/
-│       ├── desktop.png       # Live desktop capture (1280×800)
+│       ├── desktop.png       # Positivus v4 desktop hero (1280×800)
+│       ├── workbench.png     # Scanner workbench & API Key Vault (1280×800)
+│       ├── capabilities.png  # Alternating 2×3 capabilities grid (1280×800)
 │       ├── report-sample.png # Sample report radial gauge view (1280×800)
-│       ├── android-top.png   # Live Android capture — top view (412×915)
-│       └── android-keys.png  # Live Android capture — API Key Vault (412×915)
+│       ├── android-top.png   # Android mobile hero view (412×915)
+│       └── android-keys.png  # Android mobile dark API Key Vault (412×915)
 ├── public/
 │   ├── index.html           # Strict-CSP semantic HTML UI
 │   ├── favicon.svg          # App icon
