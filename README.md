@@ -40,18 +40,22 @@ Open directly in any desktop or Android browser (no account or installation requ
 
 ### Desktop (`1280×800`)
 
-![APK REAPER Web — Desktop view showing header, security pills, drop zone, and BYOK Session/Vault controls](docs/screenshots/desktop.png)
+![APK REAPER Web v3 — Desktop smoked-obsidian workstation showing radar drop zone, vermilion CTA, sample report preview, and API Key Vault](docs/screenshots/desktop.png)
+
+### Sample Report View (`1280×800`)
+
+![APK REAPER Web v3 — Report screen with radial SVG risk gauge, KPI summary strip, export actions, and metadata copy pills](docs/screenshots/report-sample.png)
 
 ### Android Mobile (`412×915`)
 
 <table>
   <tr>
-    <td align="center"><strong>Top View (Hero, Drop Zone &amp; Key Vault)</strong></td>
-    <td align="center"><strong>API Key Cards, Options &amp; Scan CTA</strong></td>
+    <td align="center"><strong>Home (Hero, Drop Zone &amp; Actions)</strong></td>
+    <td align="center"><strong>API Key Vault &amp; Pipeline</strong></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/android-top.png" alt="APK REAPER Web Android mobile top view" width="320"></td>
-    <td align="center"><img src="docs/screenshots/android-keys.png" alt="APK REAPER Web Android mobile API key cards and scan button" width="320"></td>
+    <td align="center"><img src="docs/screenshots/android-top.png" alt="APK REAPER Web v3 Android mobile top view" width="320"></td>
+    <td align="center"><img src="docs/screenshots/android-keys.png" alt="APK REAPER Web v3 Android mobile API Key Vault view" width="320"></td>
   </tr>
 </table>
 
@@ -118,9 +122,10 @@ apk-reaper-web/
 │   └── ai.js                # Stateless Gemini AI analysis proxy
 ├── docs/
 │   └── screenshots/
-│       ├── desktop.png      # Live desktop capture (1280×800)
-│       ├── android-top.png  # Live Android capture — top view (412×915)
-│       └── android-keys.png # Live Android capture — key cards & CTA (412×915)
+│       ├── desktop.png       # Live desktop capture (1280×800)
+│       ├── report-sample.png # Sample report radial gauge view (1280×800)
+│       ├── android-top.png   # Live Android capture — top view (412×915)
+│       └── android-keys.png  # Live Android capture — API Key Vault (412×915)
 ├── public/
 │   ├── index.html           # Strict-CSP semantic HTML UI
 │   ├── favicon.svg          # App icon

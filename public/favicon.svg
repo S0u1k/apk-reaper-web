@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0b0d12"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-  <path d="M32 13L49 22.8V41.2L32 51L15 41.2V22.8Z" fill="rgba(229,72,77,0.12)" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 23L40 27.6V36.4L32 41L24 36.4V27.6Z" fill="#f3f4f7"/>
-  <circle cx="32" cy="32" r="3" fill="#0b0d12"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f66366"/>
+      <stop offset="100%" stop-color="#c9333a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090b10"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <path d="M32 12L49.5 22.1V41.9L32 52L14.5 41.9V22.1Z" fill="rgba(240,78,82,0.14)" stroke="url(#g)" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 22L40.5 26.9V37.1L32 42L23.5 37.1V26.9Z" fill="#f5f6f8"/>
+  <path d="M32 27.5L35.8 29.7V34.3L32 36.5L28.2 34.3V29.7Z" fill="#090b10"/>
 </svg>

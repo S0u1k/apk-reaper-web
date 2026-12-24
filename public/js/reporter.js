@@ -216,6 +216,46 @@ function makeSearchableSection(title, headers, rows, placeholder) {
   return makeSection(title, wrap, { badge: rows.length });
 }
 
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    node.setAttribute(k, String(v));
+  }
+  return node;
+}
+
+function makeRiskGauge(score) {
+  const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+  const r = 50;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - clamped / 100);
+
+  const svg = svgEl("svg", {
+    class: "gauge-svg",
+    viewBox: "0 0 120 120",
+    "aria-hidden": "true",
+  });
+  svg.appendChild(svgEl("circle", { class: "gauge-track", cx: 60, cy: 60, r }));
+  svg.appendChild(
+    svgEl("circle", {
+      class: "gauge-arc",
+      cx: 60,
+      cy: 60,
+      r,
+      "stroke-dasharray": circ.toFixed(2),
+      "stroke-dashoffset": offset.toFixed(2),
+    })
+  );
+
+  return el("div", { class: "gauge-wrap" }, [
+    svg,
+    el("div", { class: "gauge-center" }, [
+      el("span", { class: "score-value", text: String(clamped) }),
+      el("span", { class: "score-denom", text: "/ 100" }),
+    ]),
+  ]);
+}
+
 /**
  * Renders the full report into containerElement safely using DOM APIs only.
  */
@@ -223,26 +263,43 @@ export function renderReportDom(container, R, callbacks = {}) {
   container.textContent = "";
   const cls = riskClass(R.score);
 
+  if (callbacks.isDemo) {
+    container.appendChild(
+      el("div", { className: "demo-banner", role: "note" }, [
+        el("div", {}, [
+          el("strong", { text: "Sample Report" }),
+          "Synthetic demo data for UI preview — drop a real .apk file for live analysis.",
+        ]),
+        el("button", {
+          type: "button",
+          className: "btn btn-secondary btn-xs",
+          text: "Scan a Real APK",
+        }),
+      ])
+    );
+    container.lastChild.lastChild.addEventListener("click", () => callbacks.onReset?.());
+  }
+
   const actions = el("div", { className: "report-actions" }, [
     el("button", {
       type: "button",
-      className: "btn btn-secondary",
+      className: "btn btn-secondary btn-sm",
       text: "Export HTML",
     }),
     el("button", {
       type: "button",
-      className: "btn btn-secondary",
+      className: "btn btn-secondary btn-sm",
       text: "Export JSON",
     }),
     el("button", {
       type: "button",
-      className: "btn btn-secondary",
+      className: "btn btn-secondary btn-sm",
       text: "Export TXT",
     }),
     el("button", {
       type: "button",
-      className: "btn btn-primary",
-      text: "New Scan",
+      className: "btn btn-primary btn-sm",
+      text: callbacks.isDemo ? "Back to Scanner" : "New Scan",
     }),
   ]);
   actions.children[0].addEventListener("click", () => callbacks.onExport?.("html"));
@@ -251,25 +308,43 @@ export function renderReportDom(container, R, callbacks = {}) {
   actions.children[3].addEventListener("click", () => callbacks.onReset?.());
   container.appendChild(actions);
 
-  // Score hero card
-  const meterFill = el("div", { className: `score-fill ${cls}` });
-  meterFill.style.width = `${Math.max(0, Math.min(100, R.score))}%`;
+  const highCount = R.findings.filter((f) => f.level === "high").length;
+  const kpis = [
+    ["Findings", R.findings.length, false],
+    ["High Severity", highCount, highCount > 0],
+    ["Permissions", R.permissions.length, false],
+    ["Code Signals", R.code_signals.length, false],
+    ["Secrets", R.secrets.length, R.secrets.length > 0],
+  ];
 
+  const kpiRow = el(
+    "div",
+    { className: "kpi-row" },
+    kpis.map(([label, val, isHigh]) =>
+      el("div", { className: "kpi-item" }, [
+        el("span", { className: "kpi-label", text: label }),
+        el("span", {
+          className: `kpi-val${isHigh ? " is-high" : ""}`,
+          text: String(val),
+        }),
+      ])
+    )
+  );
+
+  // Score hero card with radial SVG gauge
   const hero = el("div", { className: `panel score-card ${cls}` }, [
-    el("div", { className: "score-top" }, [
-      el("div", {}, [
-        el("div", { className: "score-value", text: `${R.score}` }),
-        el("span", { className: "score-denom", text: "/ 100 RISK SCORE" }),
-      ]),
+    el("div", { className: "score-hero" }, [
+      makeRiskGauge(R.score),
       el("div", { className: "score-meta" }, [
+        el("div", { className: "verdict-eyebrow", text: "Heuristic Risk Assessment" }),
         el("h2", { className: "verdict-title", text: R.verdict }),
         el("p", {
           className: "muted-note",
-          text: "Heuristic static analysis only — not an antivirus. Analyzed 100% locally in your browser.",
+          text: "Static analysis only — not an antivirus. Analyzed locally inside your browser without uploading the APK.",
         }),
       ]),
     ]),
-    el("div", { className: "score-track" }, [meterFill]),
+    kpiRow,
   ]);
   container.appendChild(hero);
 
@@ -471,9 +546,7 @@ export function buildHtmlReport(R) {
   const vt = on.vt || {};
   const mb = on.mb || {};
   const ai = on.ai || {};
-  const color = ["#30a46c", "#e5a000", "#e87735", "#e5484d"][
-    Math.min(3, Math.floor(R.score / 25))
-  ];
+  const riskCls = ["low", "mod", "sus", "crit"][Math.min(3, Math.floor(R.score / 25))];
 
   const vtRows = [
     ...Object.entries(vt.stats || {}),
@@ -482,10 +555,10 @@ export function buildHtmlReport(R) {
   ];
 
   const parts = [
-    `<div class="box"><div style="font-size:56px;font-weight:800;color:${color}">${Number(R.score) || 0}/100</div>`,
+    `<div class="box hero-box"><div class="score ${riskCls}">${Number(R.score) || 0}/100</div>`,
     `<h2>${escapeHtml(R.verdict)}</h2>`,
-    `<meter min="0" max="100" value="${Number(R.score) || 0}" style="width:100%"></meter>`,
-    `<p>Heuristic static-analysis result, not an antivirus.</p></div>`,
+    `<meter min="0" max="100" value="${Number(R.score) || 0}"></meter>`,
+    `<p class="muted">Heuristic static-analysis result, not an antivirus.</p></div>`,
     htmlTable(
       ["Target", "Value"],
       [
@@ -579,14 +652,18 @@ export function buildHtmlReport(R) {
       )
     ),
     htmlBox("Emails", htmlTable(["Email"], R.emails.map((e) => [e]))),
-    "<p>Disclaimer: static heuristics can miss malware and can flag safe apps.</p>",
+    "<p class=\"muted\">Disclaimer: static heuristics can miss malware and can flag safe apps.</p>",
   ];
 
   const css =
-    "body{margin:0;padding:24px;background:#08090c;color:#f3f4f7;font:14px/1.55 system-ui,sans-serif}" +
-    "main{max-width:980px;margin:auto}h1{letter-spacing:.04em;font-size:22px}.box{background:#0f1218;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;margin:12px 0;overflow-x:auto}" +
-    "table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}" +
-    "th{color:#6f7789;font-size:11px;text-transform:uppercase;letter-spacing:.06em}" +
+    "body{margin:0;padding:28px 20px;background:#06070a;color:#f5f6f8;font:14px/1.55 system-ui,sans-serif}" +
+    "main{max-width:980px;margin:auto}h1{letter-spacing:.06em;font-size:20px;margin:0 0 18px}h2{margin:6px 0 10px}" +
+    ".box{background:#0f121a;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;margin:12px 0;overflow-x:auto}" +
+    ".score{font-family:ui-monospace,monospace;font-size:48px;font-weight:700;letter-spacing:-.04em}" +
+    ".score.low{color:#2dd4a0}.score.mod{color:#f5b546}.score.sus{color:#f08245}.score.crit{color:#f05a5e}" +
+    "meter{width:100%;height:12px}.muted{color:#788296;font-size:13px}" +
+    "table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}" +
+    "th{color:#788296;font-family:ui-monospace,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}" +
     "pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}";
 
   return (

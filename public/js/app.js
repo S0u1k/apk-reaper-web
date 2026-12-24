@@ -62,7 +62,106 @@ function pickFile(file) {
   $("drop-zone").classList.add("has-file");
   $("drop-title").textContent = `Selected: ${file.name}`;
   $("drop-sub").textContent = `${formatBytes(file.size)} — ready for local browser analysis`;
+  $("btn-clear-file").hidden = false;
   setHomeError("");
+}
+
+function syncProviderStates() {
+  for (const sid of ["vt", "mb", "ai"]) {
+    const row = document.querySelector(`[data-key-row="${sid}"]`);
+    const cb = $(`opt-${sid}`);
+    if (row && cb) row.classList.toggle("is-enabled", cb.checked);
+  }
+}
+
+function buildSampleReport() {
+  return {
+    file: "demo-banking-clone.apk (synthetic sample)",
+    size: 18_432_910,
+    hashes: {
+      sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      sha1: "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      md5: "d41d8cd98f00b204e9800998ecf8427e",
+    },
+    package: "com.example.sample.preview",
+    version_name: "2.4.1",
+    version_code: 241,
+    min_sdk: 23,
+    target_sdk: 34,
+    permissions: [
+      { name: "android.permission.READ_SMS", weight: 3, meaning: "read your SMS, including OTPs" },
+      { name: "android.permission.BIND_ACCESSIBILITY_SERVICE", weight: 3, meaning: "read and control the screen" },
+      { name: "android.permission.SYSTEM_ALERT_WINDOW", weight: 3, meaning: "draw over other apps" },
+      { name: "android.permission.INTERNET", weight: 0, meaning: "use the network" },
+      { name: "android.permission.RECEIVE_BOOT_COMPLETED", weight: 1, meaning: "start after reboot" },
+    ],
+    components: [
+      {
+        type: "receiver",
+        name: "com.example.sample.preview.SmsHook",
+        exported: true,
+        permission: "",
+        actions: ["android.provider.Telephony.SMS_RECEIVED"],
+      },
+      {
+        type: "service",
+        name: "com.example.sample.preview.AssistService",
+        exported: true,
+        permission: "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        actions: ["android.accessibilityservice.AccessibilityService"],
+      },
+    ],
+    exported_components: [
+      {
+        type: "receiver",
+        name: "com.example.sample.preview.SmsHook",
+        exported: true,
+        permission: "",
+        actions: ["android.provider.Telephony.SMS_RECEIVED"],
+      },
+    ],
+    flags: { debuggable: true, allowBackup: true, usesCleartextTraffic: true },
+    code_signals: [
+      { name: "Telegram bot exfiltration", weight: 15 },
+      { name: "Dynamic code loading", weight: 8 },
+      { name: "Accessibility abuse", weight: 8 },
+    ],
+    secrets: [
+      { type: "API token (synthetic)", value: "DEMO****9999", file: "assets/config.json" },
+    ],
+    urls: [
+      { url: "http://198.51.100.42/gate", host: "198.51.100.42", http: true, raw_ip: true },
+      { url: "https://example.invalid/api/v1/checkin", host: "example.invalid", http: false, raw_ip: false },
+    ],
+    hosts: { "198.51.100.42": 2, "example.invalid": 3 },
+    emails: ["sample@example.invalid"],
+    embedded: [{ file: "assets/payload.bin", type: "ELF" }],
+    certs: [{ file: "META-INF/CERT.RSA", debug: true, strings: ["CN=Android Debug", "O=Android"] }],
+    native_libs: ["lib/arm64-v8a/libcore.so"],
+    findings: [
+      { level: "high", title: "Banking-trojan pattern (BIND_ACCESSIBILITY_SERVICE + SYSTEM_ALERT_WINDOW)" },
+      { level: "high", title: "OTP theft pattern (INTERNET + READ_SMS)" },
+      { level: "high", title: "Code signal: Telegram bot exfiltration" },
+      { level: "high", title: "Hidden ELF payload: assets/payload.bin" },
+      { level: "high", title: "Signed with an Android Debug certificate" },
+      { level: "med", title: "High-impact permission: android.permission.READ_SMS" },
+      { level: "med", title: "Raw-IP URL present" },
+      { level: "low", title: "Cleartext traffic allowed" },
+    ],
+    score: 84,
+    verdict: "Likely malicious",
+    online: {
+      ai: {
+        status: "ok",
+        text: "VERDICT\nHigh risk (synthetic sample report for UI preview).\n\nWHY\nCombines SMS reading, accessibility control, overlay permission, raw-IP traffic, and an embedded ELF binary.\n\nSUGGESTIONS\n1. Do not install untrusted APKs requesting Accessibility + Overlay + SMS.\n2. Drop a real .apk file on the scanner home screen to generate a live analysis.",
+      },
+    },
+    apis_used: [
+      { service: "VirusTotal", purpose: "Hash reputation", key: "-", time: "-", status: "not used" },
+      { service: "MalwareBazaar", purpose: "Known-malware lookup", key: "-", time: "-", status: "not used" },
+      { service: "AI", purpose: "Explanation and suggestions", key: "****DEMO", time: "Sample preview", status: "demo" },
+    ],
+  };
 }
 
 function readKeyInputs() {
@@ -221,13 +320,18 @@ function handleExport(format) {
   }
 }
 
-function resetScanner() {
-  lastReport = null;
+function clearFileSelection() {
   selectedFile = null;
   $("apk-file").value = "";
   $("drop-zone").classList.remove("has-file");
-  $("drop-title").textContent = "Drop an APK file here or browse";
-  $("drop-sub").textContent = "Analyzed locally on your CPU. Nothing leaves this device.";
+  $("drop-title").textContent = "Drop an APK file to inspect";
+  $("drop-sub").textContent = "or click to browse from your device · stays 100% local";
+  $("btn-clear-file").hidden = true;
+}
+
+function resetScanner() {
+  lastReport = null;
+  clearFileSelection();
   $("scan-error-actions").hidden = true;
   setHomeError("");
   showView("home");
@@ -242,7 +346,14 @@ function bindEvents() {
     if (file) pickFile(file);
   });
 
+  $("btn-clear-file").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    clearFileSelection();
+  });
+
   dropZone.addEventListener("keydown", (e) => {
+    if (e.target === $("btn-clear-file")) return;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       fileInput.click();
@@ -276,6 +387,11 @@ function bindEvents() {
       btn.textContent = reveal ? "Hide" : "Show";
     });
   });
+
+  // Provider active glow sync
+  for (const id of ["opt-vt", "opt-mb", "opt-ai"]) {
+    $(id).addEventListener("change", syncProviderStates);
+  }
 
   // Auto-save keys to sessionStorage when in session mode
   for (const id of ["key-vt", "key-mb", "key-ai"]) {
@@ -315,7 +431,19 @@ function bindEvents() {
     writeKeyInputs({ vt: "", mb: "", ai: "" });
     $("vault-pass").value = "";
     for (const id of ["opt-vt", "opt-mb", "opt-ai"]) $(id).checked = false;
+    syncProviderStates();
     setVaultStatus("All stored keys wiped from sessionStorage, localStorage, and memory.");
+  });
+
+  $("btn-demo-report").addEventListener("click", () => {
+    const sample = buildSampleReport();
+    lastReport = sample;
+    renderReportDom($("view-results"), sample, {
+      isDemo: true,
+      onExport: handleExport,
+      onReset: resetScanner,
+    });
+    showView("results");
   });
 
   $("btn-back-home").addEventListener("click", () => {
@@ -325,7 +453,7 @@ function bindEvents() {
 
   $("btn-scan").addEventListener("click", async () => {
     if (!selectedFile) {
-      setHomeError("Please select an APK file first.");
+      setHomeError("Please select an APK file first (or click Preview Sample Report).");
       return;
     }
 
@@ -368,6 +496,7 @@ function init() {
   } else {
     updateVaultControls();
   }
+  syncProviderStates();
   bindEvents();
 }
 
