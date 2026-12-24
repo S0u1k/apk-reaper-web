@@ -4,9 +4,9 @@
 
 **Zero-storage, browser-side Android APK static analyzer with BYOK encrypted key vault and hardened stateless API proxies.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-apk--reaper--web.vercel.app-ff3b5c?style=for-the-badge&logo=vercel&logoColor=white)](https://apk-reaper-web.vercel.app)
-[![Zero Storage](https://img.shields.io/badge/Privacy-Zero_Server_Storage-22e58b?style=for-the-badge)](#security--privacy)
-[![No Sign-In](https://img.shields.io/badge/Auth-No_Sign--In_Needed-22e58b?style=for-the-badge)](#key-isolation-byok)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-apk--reaper--web.vercel.app-B9FF66?style=for-the-badge&logo=vercel&logoColor=191A23)](https://apk-reaper-web.vercel.app)
+[![Zero Storage](https://img.shields.io/badge/Privacy-Zero_Server_Storage-191A23?style=for-the-badge)](#security--privacy)
+[![No Sign-In](https://img.shields.io/badge/Auth-No_Sign--In_Needed-191A23?style=for-the-badge)](#key-isolation-byok)
 
 <br>
 
@@ -22,11 +22,31 @@
 ![MalwareBazaar](https://img.shields.io/badge/MalwareBazaar-abuse.ch-1f2937?style=flat-square)
 ![Gemini AI](https://img.shields.io/badge/Gemini_AI-Analysis-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
 
+<br>
+
+### 🌐 Languages
+
+**🇬🇧 English** · [🇧🇩 বাংলা](docs/i18n/README.bn.md) · [🇮🇳 हिन्दी](docs/i18n/README.hi.md) · [🇧🇷 Português](docs/i18n/README.pt.md) · [🇪🇸 Español](docs/i18n/README.es.md) · [🇫🇷 Français](docs/i18n/README.fr.md) · [🇩🇪 Deutsch](docs/i18n/README.de.md) · [🇸🇦 العربية](docs/i18n/README.ar.md) · [🇷🇺 Русский](docs/i18n/README.ru.md) · [🇯🇵 日本語](docs/i18n/README.ja.md) · [🇰🇷 한국어](docs/i18n/README.ko.md) · [🇨🇳 简体中文](docs/i18n/README.zh-CN.md)
+
 </div>
 
 ---
 
-> ⚠️ **Disclaimer:** Heuristic static analysis only — **not an antivirus**. It can miss heavily obfuscated malware and can flag legitimate apps. Always verify APKs from trusted sources.
+> ⚠️ **Disclaimer: Heuristic static analysis only — not an antivirus. It can miss heavily obfuscated malware and can flag legitimate apps. Always verify APKs from trusted sources.**
+
+## 🎬 Beginner Video Tutorial
+
+New here? Watch this short narrated walkthrough covering how to get free API keys, lock them in your browser vault, scan an APK, and read/export the report.
+
+<div align="center">
+
+[![Click to watch the English video tutorial (with voiceover)](docs/videos/posters/tutorial-en.jpg)](docs/videos/tutorial-en.mp4)
+
+**[▶️ Click to watch the English video tutorial (with voiceover)](docs/videos/tutorial-en.mp4)** · **[⬇️ Direct MP4 link](https://github.com/S0u1k/apk-reaper-web/raw/main/docs/videos/tutorial-en.mp4)**
+
+</div>
+
+---
 
 ## Live Demo
 
@@ -36,26 +56,57 @@ Open directly in any desktop or Android browser (no account or installation requ
 
 ---
 
+## Beginner Step-by-Step Guide (How to Use & Get Free API Keys)
+
+You can scan any APK completely offline with zero API keys. Online checks (VirusTotal, MalwareBazaar, Gemini AI) are optional — each visitor enters their own free keys directly in their browser.
+
+**Step 1 — Open the App:** Visit [apk-reaper-web.vercel.app](https://apk-reaper-web.vercel.app). No sign-in required.
+
+**Step 2 — Get Free API Keys (Optional):** Inside the dark **API Key Vault** card, click **Get key ↗** next to any service:
+  - **VirusTotal** ([virustotal.com/gui/my-apikey](https://www.virustotal.com/gui/my-apikey)) — sign in free, copy your API key (only the SHA-256 hash is sent).
+  - **MalwareBazaar** ([auth.abuse.ch](https://auth.abuse.ch/)) — create a free account and generate an Auth-Key (only the SHA-256 hash is sent).
+  - **Gemini AI** ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)) — click **Create API key** for plain-language explanations (only a sanitized findings summary is sent).
+
+**Step 3 — Choose Key Storage Mode:**
+  - **Session Only (default):** Best for shared computers — keys vanish automatically when the tab closes.
+  - **Encrypted Vault:** Enter an 8+ character passphrase and click **Encrypt & Save** to encrypt keys with PBKDF2-SHA256 + AES-GCM-256 inside your browser's `localStorage`.
+
+**Step 4 — Enable & Paste Keys:** Paste each key into its input field and toggle its switch **ON**. Use **Show / Hide** to double-check, or **Wipe Keys** to clear everything instantly.
+
+**Step 5 — Scan an APK:** Drop or browse a `.apk` file (up to 250 MB) inside the left card, choose your AI language under **Advanced Options** (`Hinglish`, `English`, `Hindi`, or `Bengali`), and click **Initiate Scan ↗**. Want to preview first? Click **Sample Report**!
+
+**Step 6 — Read & Export:** Review the `0–100` radial risk gauge, filter findings (`High` / `Med` / `Low`), copy hashes, and export as CSP-hardened **HTML**, **JSON**, or **TXT**.
+
+---
+
 ## Screenshots
 
-### Desktop (`1280×800`)
+### Desktop Hero (1280×800)
 
-![APK REAPER Web v3 — Desktop smoked-obsidian workstation showing radar drop zone, vermilion CTA, sample report preview, and API Key Vault](docs/screenshots/desktop.png)
+![Desktop Hero (1280×800)](docs/screenshots/desktop.png)
 
-### Sample Report View (`1280×800`)
+### Scanner Workbench & API Key Vault (1280×800)
 
-![APK REAPER Web v3 — Report screen with radial SVG risk gauge, KPI summary strip, export actions, and metadata copy pills](docs/screenshots/report-sample.png)
+![Scanner Workbench & API Key Vault (1280×800)](docs/screenshots/workbench.png)
 
-### Android Mobile (`412×915`)
+### Capabilities Grid (1280×800)
+
+![Capabilities Grid (1280×800)](docs/screenshots/capabilities.png)
+
+### Sample Report View (1280×800)
+
+![Sample Report View (1280×800)](docs/screenshots/report-sample.png)
+
+### Android Mobile (412×915)
 
 <table>
   <tr>
-    <td align="center"><strong>Home (Hero, Drop Zone &amp; Actions)</strong></td>
-    <td align="center"><strong>API Key Vault &amp; Pipeline</strong></td>
+    <td align="center"><strong>Hero & APK Shield</strong></td>
+    <td align="center"><strong>Dark API Key Vault</strong></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/android-top.png" alt="APK REAPER Web v3 Android mobile top view" width="320"></td>
-    <td align="center"><img src="docs/screenshots/android-keys.png" alt="APK REAPER Web v3 Android mobile API Key Vault view" width="320"></td>
+    <td align="center"><img src="docs/screenshots/android-top.png" alt="Hero & APK Shield" width="320"></td>
+    <td align="center"><img src="docs/screenshots/android-keys.png" alt="Dark API Key Vault" width="320"></td>
   </tr>
 </table>
 
@@ -65,102 +116,52 @@ Open directly in any desktop or Android browser (no account or installation requ
 
 | Layer | Technologies Used | Purpose |
 | :--- | :--- | :--- |
-| **Frontend UI** | Semantic **HTML5**, Vanilla **CSS3**, **JavaScript (ES Modules)** | Fast, responsive desktop & Android UI with zero frameworks or external CDNs |
-| **APK Engine** | Native **`DecompressionStream('deflate-raw')`**, custom **AXML** binary XML parser, streaming **RFC 1321 MD5**, **Web Crypto API** (`SHA-256` / `SHA-1`) | 100% browser-side scanning (up to 250 MB) without uploading APKs |
-| **Key Vault (BYOK)** | `sessionStorage` (default) + **PBKDF2-SHA256 (310,000 iterations) & AES-GCM-256** (`localStorage`) | Strict per-user key isolation inside each visitor's own browser |
-| **Online API Proxies** | **Vercel Serverless Functions** (**Node.js 20+**, native `fetch` + `AbortSignal.timeout`) | Stateless CORS-free relay for VirusTotal v3, MalwareBazaar, and Gemini AI |
-| **Security Headers** | Strict **CSP** (`script-src 'self'`), **HSTS**, **COOP/CORP**, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` | Hardened against XSS, clickjacking, CSRF, SSRF, and supply-chain threats |
-| **Testing** | Built-in **`node --test`** runner (`assert/strict`) | Automated tests for engine, hashes, vault encryption, XSS escaping, and API guards |
-| **Hosting** | **Vercel** (`vercel.json`) | Global HTTPS edge delivery with zero runtime npm dependencies |
+| Frontend UI | Semantic HTML5, Vanilla CSS3, JavaScript (ES Modules) | Positivus-inspired responsive desktop & Android UI with zero frameworks |
+| APK Engine | Native `DecompressionStream`, custom AXML parser, streaming MD5, Web Crypto API | 100% browser-side analysis up to 250 MB without uploading APKs |
+| Key Vault (BYOK) | `sessionStorage` + PBKDF2-SHA256 (310k iter) & AES-GCM-256 | Strict per-user API key isolation inside each visitor's browser |
+| API Proxies | Vercel Serverless Functions (Node.js 20+, native `fetch`) | Stateless CORS-free relay for VirusTotal, MalwareBazaar & Gemini AI |
+| Security Headers | Strict CSP (`script-src 'self'`), HSTS, COOP/CORP, `X-Frame-Options: DENY` | Hardened against XSS, CSRF, SSRF, clickjacking & supply-chain risks |
+| Testing & Hosting | `node --test` (`assert/strict`) · Vercel Edge (`vercel.json`) | Automated unit/security suite & zero runtime dependencies |
 
 ---
 
 ## Features
 
-- **100% Client-Side APK Scanning:** Computes `SHA-256`, `SHA-1`, and `MD5`, extracts ZIP entries, parses binary `AndroidManifest.xml`, scores dangerous permissions & malware combos (OTP theft, banking trojan, dropper, spyware, device control), detects DEX/asset code signals, masks hard-coded secrets, inspects certificates, and flags embedded `DEX`/`ZIP`/`ELF` payloads — **all locally in your browser**.
-- **No Serverless Upload Limit:** Scan APKs up to **250 MB** without hitting Vercel's 4.5 MB request body cap.
-- **No Sign-In Needed:** Opens straight to the scanner; one user can never view another user's files or API keys.
-- **Optional Online Checks (BYOK):**
-  - **VirusTotal v3** — sends SHA-256 hash only.
-  - **MalwareBazaar** — sends SHA-256 hash only.
-  - **Gemini AI Analysis** — sends a sanitized findings summary (supports **Hinglish**, **English**, **Hindi**, and **Bengali**).
-- **Safe Report Exports:** Download reports as **CSP-hardened HTML**, **JSON**, or **TXT**, with optional hiding of masked key suffixes (`****abcd`).
+- **100% Client-Side APK Scanning:** Computes `SHA-256`, `SHA-1`, `MD5`, extracts ZIP slices, parses binary `AndroidManifest.xml`, scores dangerous permissions & malware combos, scans DEX/assets, masks secrets, checks debug certs, and detects embedded `DEX`/`ZIP`/`ELF` payloads.
+- **No 4.5 MB Upload Limit:** Scans APKs up to **250 MB** directly in your browser.
+- **No Sign-In Needed:** Opens directly to the scanner — one user can never view another user's files or API keys.
+- **Optional BYOK Checks:** VirusTotal v3 (hash only), MalwareBazaar (hash only), and Gemini AI (sanitized summary in Hinglish, English, Hindi, or Bengali).
+- **Safe Exports:** Download CSP-hardened **HTML**, **JSON**, or **TXT** reports with optional key-suffix hiding.
 
 ---
 
+<a id="security--privacy"></a>
 ## Security & Privacy
 
-See **[SECURITY.md](SECURITY.md)** for the full threat model. Key highlights:
-
 - **Zero Server Storage:** No database, cookies, analytics, logs, or server-side sessions.
-- **Zero `innerHTML` / Inline Scripts:** All dynamic report data renders safely via `textContent`; extracted APK URLs are non-clickable to prevent phishing.
-- **Hardened Stateless Proxies (`/api/vt`, `/api/mb`, `/api/ai`):** `POST`-only JSON endpoints, strict `Origin` & `Sec-Fetch-Site` CSRF checks, fixed HTTPS upstream hosts (SSRF-proof), CR/LF header-injection filtering, strict SHA-256 / model-name validation, timeouts, and best-effort per-IP rate limiting.
-- **Parser Defenses:** Streaming decompression byte caps (ZIP-bomb defense), entry-count limits, and `__proto__` / prototype-pollution guards in the AXML parser and host tally.
-- **Exported Report Hardening:** Downloaded HTML reports escape all HTML characters and embed their own strict `Content-Security-Policy` meta header.
+- **Zero `innerHTML` / Inline Scripts:** Dynamic report values render safely via `textContent`; extracted URLs are non-clickable.
+- **Hardened Proxies (`/api/vt`, `/api/mb`, `/api/ai`):** POST-only JSON, CSRF/Origin checks, fixed HTTPS upstreams (SSRF-proof), CR/LF filtering, strict input validation, timeouts, and rate limiting.
+- **Parser Defenses:** Streaming byte caps (ZIP-bomb protection) and `__proto__` prototype-pollution guards.
+- **Full Details:** Read [SECURITY.md](SECURITY.md).
 
 ---
 
+<a id="key-isolation-byok"></a>
 ## Key Isolation (BYOK)
 
 | Storage Mode | Where Keys Live | Best For |
 | :--- | :--- | :--- |
-| **Session Only** *(default)* | Current browser tab `sessionStorage` | Shared or public devices — wiped automatically when the tab closes |
-| **Encrypted Vault** *(optional)* | Encrypted ciphertext in `localStorage` (**PBKDF2-SHA256 + AES-GCM-256**) | Personal devices — unlocked only with your 8+ char passphrase |
-
-Click **Wipe All Keys** anytime to clear memory, `sessionStorage`, and `localStorage` instantly.
+| **Session Only** *(default)* | Browser tab `sessionStorage` | Shared/public devices — wiped automatically when tab closes |
+| **Encrypted Vault** *(optional)* | AES-GCM-256 ciphertext in `localStorage` | Personal devices — unlocked only with your 8+ char passphrase |
 
 ---
 
-## Project Structure
+## Local Testing & Vercel Deployment
 
-```text
-apk-reaper-web/
-├── api/
-│   ├── _security.js         # Shared CSRF/origin, rate limit, header & input validators
-│   ├── vt.js                # Stateless VirusTotal v3 lookup proxy
-│   ├── mb.js                # Stateless MalwareBazaar lookup proxy
-│   └── ai.js                # Stateless Gemini AI analysis proxy
-├── docs/
-│   └── screenshots/
-│       ├── desktop.png       # Positivus v4 desktop hero (1280×800)
-│       ├── workbench.png     # Scanner workbench & API Key Vault (1280×800)
-│       ├── capabilities.png  # Alternating 2×3 capabilities grid (1280×800)
-│       ├── report-sample.png # Sample report radial gauge view (1280×800)
-│       ├── android-top.png   # Android mobile hero view (412×915)
-│       └── android-keys.png  # Android mobile dark API Key Vault (412×915)
-├── public/
-│   ├── index.html           # Strict-CSP semantic HTML UI
-│   ├── favicon.svg          # App icon
-│   ├── css/styles.css       # Responsive dark forensic stylesheet
-│   └── js/
-│       ├── md5.js           # Zero-dependency streaming RFC 1321 MD5
-│       ├── zipReader.js     # Hardened ZIP reader (DecompressionStream + bomb guard)
-│       ├── axml.js          # Hardened binary AndroidManifest.xml parser
-│       ├── analyzer.js      # Heuristic APK static analysis engine
-│       ├── keyVault.js      # Session + PBKDF2/AES-GCM-256 encrypted local vault
-│       ├── reporter.js      # XSS-proof DOM renderer + safe HTML/JSON/TXT exporter
-│       └── app.js           # UI controller
-├── tests/
-│   └── engine.test.mjs      # Unit + security test suite
-├── vercel.json              # Strict CSP and HTTP security headers
-├── SECURITY.md              # Detailed security architecture
-└── package.json             # Zero runtime dependencies
-```
+Requires **Node.js 20+**. Run `npm run check && npm test` locally. To deploy on Vercel, import this GitHub repository at [vercel.com/new](https://vercel.com/new) with default settings — **no environment variables are required** because every visitor supplies their own keys.
 
 ---
 
-## Local Verification
+## Frontend Rollback Tags
 
-Requires **Node.js 20+**:
-
-```bash
-npm run check
-npm test
-```
-
-## Deploy to Vercel
-
-1. Fork or push this repository to GitHub.
-2. Open **[vercel.com/new](https://vercel.com/new)** and import the repository.
-3. Keep all default settings (`vercel.json` automatically configures `public/`, `api/*.js`, and strict security headers).
-4. Click **Deploy** — **no environment variables are required** because every visitor supplies their own API keys in their browser.
+Previous frontend designs are preserved on GitHub tags: `v3-frontend-backup` (Smoked-Obsidian Glass), `v2-frontend-backup` (Minimal Obsidian), and `v1-frontend-backup` (Original Cyber Dashboard).
