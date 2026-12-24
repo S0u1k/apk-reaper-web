@@ -1,0 +1,14 @@
+{
+  "name": "apk-reaper-web",
+  "version": "1.0.0",
+  "description": "Zero-storage, browser-side Android APK static analyzer with BYOK (Bring Your Own Key) encrypted vault and hardened stateless API proxies.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "check": "node --check api/_security.js && node --check api/vt.js && node --check api/mb.js && node --check api/ai.js && node --check public/js/md5.js && node --check public/js/zipReader.js && node --check public/js/axml.js && node --check public/js/analyzer.js && node --check public/js/keyVault.js && node --check public/js/reporter.js && node --check public/js/app.js"
+  }
+}
