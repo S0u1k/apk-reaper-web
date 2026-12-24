@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Zero-storage, browser-side Android APK static analyzer with BYOK encrypted key vault and hardened stateless API lookups.">
+  <title>APK REAPER — Zero-Storage Browser APK Analyzer</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">&#11042;</div>
+        <div>
+          <h1>APK REAPER</h1>
+          <p class="subtitle">Drop an APK, see what it hides — 100% inside your browser.</p>
+        </div>
+      </div>
+      <div class="trust-row" aria-label="Security guarantees">
+        <span class="trust-pill pill-green">&#9679; Browser-Side Only</span>
+        <span class="trust-pill">Zero Server Storage</span>
+        <span class="trust-pill">No Sign-In Needed</span>
+        <span class="trust-pill">Isolated Key Vault</span>
+      </div>
+      <div class="hazard-bar" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section id="view-home">
+        <label id="drop-zone" class="panel drop-zone" for="apk-file" tabindex="0">
+          <div class="drop-icon" aria-hidden="true">&#8682;</div>
+          <div id="drop-title" class="drop-title">Drop an APK file here or click to browse</div>
+          <div id="drop-sub" class="drop-sub">Your APK never leaves this device. Max 250 MB.</div>
+          <input id="apk-file" type="file" accept=".apk,application/vnd.android.package-archive" hidden>
+        </label>
+
+        <section class="panel" aria-labelledby="keys-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="keys-heading">Your API Keys (Optional)</h2>
+              <p class="muted-note">
+                Each user uses their own keys. Keys stay strictly inside <strong>your own browser</strong> and are never shared, logged, or stored on any server.
+              </p>
+            </div>
+            <button type="button" id="btn-wipe-keys" class="btn btn-danger-ghost btn-sm">Wipe All Keys</button>
+          </div>
+
+          <div class="vault-bar">
+            <div class="mode-toggle" role="radiogroup" aria-label="Key storage mode">
+              <label class="radio-card">
+                <input type="radio" name="storage-mode" value="session" checked>
+                <span>
+                  <strong>Session Only</strong>
+                  <small>Wiped automatically when tab closes (default)</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="storage-mode" value="vault">
+                <span>
+                  <strong>Encrypted Vault</strong>
+                  <small>AES-GCM-256 in localStorage with your passphrase</small>
+                </span>
+              </label>
+            </div>
+
+            <div id="vault-controls" class="vault-controls" hidden>
+              <input id="vault-pass" type="password" placeholder="Vault passphrase (min 8 characters)" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <button type="button" id="btn-lock-vault" class="btn btn-secondary btn-sm">Encrypt &amp; Save</button>
+              <button type="button" id="btn-unlock-vault" class="btn btn-secondary btn-sm">Unlock Vault</button>
+            </div>
+            <p id="vault-status" class="vault-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="key-grid">
+            <div class="key-item">
+              <div class="key-top">
+                <label class="check-label">
+                  <input type="checkbox" id="opt-vt">
+                  <span><strong>VirusTotal</strong> <small class="muted-inline">sends SHA-256 hash only</small></span>
+                </label>
+                <a href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener noreferrer">Get free key</a>
+              </div>
+              <div class="secret-row">
+                <input type="password" id="key-vt" placeholder="VirusTotal API key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <button type="button" class="toggle-vis" data-target="key-vt" aria-label="Show or hide VirusTotal API key">Show</button>
+              </div>
+            </div>
+
+            <div class="key-item">
+              <div class="key-top">
+                <label class="check-label">
+                  <input type="checkbox" id="opt-mb">
+                  <span><strong>MalwareBazaar</strong> <small class="muted-inline">sends SHA-256 hash only</small></span>
+                </label>
+                <a href="https://auth.abuse.ch/" target="_blank" rel="noopener noreferrer">Get free key</a>
+              </div>
+              <div class="secret-row">
+                <input type="password" id="key-mb" placeholder="MalwareBazaar Auth-Key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <button type="button" class="toggle-vis" data-target="key-mb" aria-label="Show or hide MalwareBazaar Auth-Key">Show</button>
+              </div>
+            </div>
+
+            <div class="key-item">
+              <div class="key-top">
+                <label class="check-label">
+                  <input type="checkbox" id="opt-ai">
+                  <span><strong>AI Analysis</strong> <small class="muted-inline">sends sanitized findings summary</small></span>
+                </label>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get free key</a>
+              </div>
+              <div class="secret-row">
+                <input type="password" id="key-ai" placeholder="Gemini API key" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <button type="button" class="toggle-vis" data-target="key-ai" aria-label="Show or hide Gemini API key">Show</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <details class="panel detail-panel">
+          <summary><span>Advanced Options</span></summary>
+          <div class="detail-body adv-grid">
+            <div>
+              <label for="opt-model" class="field-label">AI Model (blank = default <code>gemini-flash-latest</code>)</label>
+              <input id="opt-model" type="text" placeholder="gemini-flash-latest" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="opt-lang" class="field-label">AI Explanation Language</label>
+              <select id="opt-lang">
+                <option value="Hinglish">Hinglish</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Bengali">Bengali</option>
+              </select>
+            </div>
+            <div class="adv-full">
+              <label class="check-label">
+                <input type="checkbox" id="opt-mask-suffix" checked>
+                <span>Include masked key suffix (e.g. <code>****abcd</code>) in reports (uncheck to hide completely)</span>
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <div id="home-error" class="error-banner" role="alert" hidden></div>
+
+        <div class="cta-row">
+          <button type="button" id="btn-scan" class="btn btn-primary btn-lg">INITIATE SCAN</button>
+          <span class="muted-note">Static analysis runs offline on your CPU. Online checks only run if enabled above.</span>
+        </div>
+      </section>
+
+      <section id="view-scan" class="panel" hidden>
+        <h2 class="scan-heading">Scanning APK Locally...</h2>
+        <div class="scan-bar" role="progressbar" aria-label="Scan progress">
+          <div class="scan-bar-indeterminate"></div>
+        </div>
+        <pre id="scan-log" class="terminal-log" aria-live="polite"></pre>
+        <div id="scan-error-actions" hidden>
+          <button type="button" id="btn-back-home" class="btn btn-secondary">Back to Scanner</button>
+        </div>
+      </section>
+
+      <section id="view-results" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Defensive static analysis tool — not an antivirus. API keys are never persisted on the server or shared across users.
+        <span class="sep">&#183;</span>
+        <span class="mono">CSP Hardened &#183; AES-GCM-256 Vault &#183; Zero Tracking</span>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
