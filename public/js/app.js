@@ -30,6 +30,7 @@ function showView(viewId) {
   $("view-home").hidden = viewId !== "home";
   $("view-scan").hidden = viewId !== "scan";
   $("view-results").hidden = viewId !== "results";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function setHomeError(msg) {
@@ -86,15 +87,19 @@ function selectedStorageMode() {
 function updateVaultControls() {
   const mode = selectedStorageMode();
   const isVault = mode === "vault";
+  document.querySelectorAll(".seg-option").forEach((label) => {
+    const input = label.querySelector('input[name="storage-mode"]');
+    label.classList.toggle("is-active", Boolean(input && input.checked));
+  });
   $("vault-controls").hidden = !isVault;
   if (isVault) {
     setVaultStatus(
       hasEncryptedVault()
-        ? "Encrypted vault detected in this browser. Enter passphrase to unlock or save updated keys."
-        : "No encrypted vault yet. Enter your keys + a passphrase (8+ chars), then click Encrypt & Save."
+        ? "Encrypted vault detected. Enter passphrase to unlock or overwrite keys."
+        : "Enter your keys and a passphrase (8+ chars), then select Encrypt & Save."
     );
   } else {
-    setVaultStatus("Session mode active: keys stay only in this browser tab and clear when closed.");
+    setVaultStatus("Session mode: keys live only in this tab and clear when closed.");
   }
 }
 
@@ -221,8 +226,8 @@ function resetScanner() {
   selectedFile = null;
   $("apk-file").value = "";
   $("drop-zone").classList.remove("has-file");
-  $("drop-title").textContent = "Drop an APK file here or click to browse";
-  $("drop-sub").textContent = "Your APK never leaves this device. Max 250 MB.";
+  $("drop-title").textContent = "Drop an APK file here or browse";
+  $("drop-sub").textContent = "Analyzed locally on your CPU. Nothing leaves this device.";
   $("scan-error-actions").hidden = true;
   setHomeError("");
   showView("home");
@@ -235,6 +240,13 @@ function bindEvents() {
   fileInput.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (file) pickFile(file);
+  });
+
+  dropZone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
   });
 
   dropZone.addEventListener("dragover", (e) => {
